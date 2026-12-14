@@ -17,6 +17,14 @@ tests/coverage.txt
 # Plugin runtime data (comments PII, TOTP secrets, rate-limit state)
 plugins/*/data/
 
+# Static export output (build:static) and generated Wrangler config
+dist/
+deploy/wrangler.toml
+
+# Python bytecode (deploy helpers)
+__pycache__/
+*.pyc
+
 # Agent-generated working artifacts (not source)
 overview.md
 overview-*.md

@@ -1,0 +1,18 @@
+# Example Wrangler config for the R2 static site.
+# Copy to wrangler.toml (or deploy/ wrangler.toml) and edit names/domain.
+# Deploy: npx wrangler deploy
+
+name = "wawoo-cms-site"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-01-01"
+
+# Bind the R2 bucket that holds the static dist/ tree.
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "wawoo-cms"
+
+# Route the site's domain to this Worker. The DNS zone must be on Cloudflare.
+# Replace example.com with your domain.
+routes = [
+  { pattern = "example.com/*", zone_name = "example.com" }
+]

@@ -59,7 +59,8 @@ function usage(): void
         . "  theme:use <name>                   activate a theme\n"
         . "  settings <plugin>                  print a plugin's runtime settings (JSON)\n"
         . "  settings:set <plugin> <key> <value>  set a plugin runtime setting\n"
-        . "  doctor                             environment self-check\n";
+        . "  doctor                             environment self-check\n"
+        . "  build:static [--base-url URL] [--out DIR]  render the site to dist/ (R2)\n";
 }
 
 function option(array $args, string $long): string
@@ -614,6 +615,16 @@ switch ($cmd) {
         echo 'posts   dir: ' . POSTS_DIR . "\n";
         echo 'pages   dir: ' . (defined('PAGES_DIR') ? PAGES_DIR : '(n/a)') . "\n";
         exit($ok ? 0 : 1);
+
+    case 'build:static':
+        $extra = implode(' ', array_map('escapeshellarg', array_slice($argv, 2)));
+        $code = 0;
+        passthru(
+            escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/bin/build-static.php')
+            . ($extra !== '' ? ' ' . $extra : ''),
+            $code
+        );
+        exit((int)$code);
 
     default:
         usage();
